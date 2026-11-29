@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Architects — Coming Soon</title>
+  <meta name="description" content="Global Architects. Site under construction." />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #ffffff;
+      --text: #1d1d1f;
+      --muted: #86868b;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                   "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Very soft ambient light */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 900px;
+      height: 900px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(0,0,0,0.028) 0%, transparent 60%);
+      pointer-events: none;
+      animation: breathe 9s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Minimal architectural mark */
+    .mark {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 2.4rem;
+      display: block;
+    }
+
+    .mark * {
+      stroke: var(--text);
+      stroke-width: 1.4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .mark .dot { fill: var(--text); stroke: none; }
+
+    .brand {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin-bottom: 0.6rem;
+    }
+
+    .brand span { color: var(--muted); }
+
+    .status {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 28px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+      z-index: 2;
+    }
+
+    @media (max-width: 480px) {
+      .footer { bottom: 18px; }
+      .wrap { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- Minimal architectural mark -->
+    <svg class="mark" viewBox="0 0 56 56" aria-hidden="true">
+      <line x1="6" y1="48" x2="50" y2="48" />
+      <rect x="12" y="22" width="11" height="26" rx="0.5" />
+      <rect x="33" y="10" width="11" height="38" rx="0.5" />
+      <line x1="28" y1="30" x2="28" y2="48" />
+      <line x1="24" y1="30" x2="32" y2="30" />
+      <circle class="dot" cx="28" cy="6" r="1.6" />
+    </svg>
+
+    <h1 class="brand">Global <span>Architects</span></h1>
+    <p class="status">Site is under construction</p>
+  </main>
+
+  <footer class="footer">© Global Architects</footer>
+</body>
+</html>

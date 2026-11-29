@@ -1,0 +1,453 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #ffffff;
+  --text: #b91c1c;
+  --muted: #dc2626;
+  --accent: #ef4444;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hammer-swing {
+  0%,
+  100% {
+    transform: rotate(22deg);
+  }
+  42% {
+    transform: rotate(-10deg);
+  }
+  52% {
+    transform: rotate(-8deg);
+  }
+  72% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes worker-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  42% {
+    transform: translateY(1.2px);
+  }
+}
+
+@keyframes tap-spark {
+  0%,
+  36%,
+  64%,
+  100% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  44%,
+  52% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.ambient-glow {
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.045) 0%, transparent 60%);
+  pointer-events: none;
+  animation: breathe 9s ease-in-out infinite;
+}
+
+.rise-in {
+  animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.architect-mark .linework {
+  stroke: var(--text);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.architect-mark .fill-primary {
+  fill: var(--text);
+  stroke: none;
+}
+
+.architect-mark .fill-soft {
+  fill: rgba(220, 38, 38, 0.12);
+  stroke: var(--text);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.worker-body {
+  animation: worker-bob 1.5s ease-in-out infinite;
+}
+
+.worker-arm {
+  transform-origin: 0px 0px;
+  animation: hammer-swing 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.tap-sparks {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tap-spark 1.5s ease-out infinite;
+}
+
+@keyframes walker-patrol {
+  0%,
+  3% {
+    transform: translateX(0px);
+  }
+  44%,
+  53% {
+    transform: translateX(34px);
+  }
+  94%,
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes walker-turn {
+  0%,
+  45% {
+    transform: scaleX(1);
+  }
+  49%,
+  95% {
+    transform: scaleX(-1);
+  }
+  99%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes walker-stride-bob {
+  0%,
+  3%,
+  12%,
+  24%,
+  36%,
+  44%,
+  53%,
+  62%,
+  74%,
+  86%,
+  94%,
+  100% {
+    transform: translateY(0px);
+  }
+  7%,
+  18%,
+  30%,
+  40%,
+  57%,
+  68%,
+  80%,
+  90% {
+    transform: translateY(-1.2px);
+  }
+}
+
+@keyframes walker-leg-a {
+  0%,
+  3%,
+  44%,
+  53%,
+  94%,
+  100% {
+    transform: rotate(0deg);
+  }
+  8%,
+  20%,
+  32%,
+  58%,
+  70%,
+  82% {
+    transform: rotate(22deg);
+  }
+  14%,
+  26%,
+  38%,
+  64%,
+  76%,
+  88% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes walker-leg-b {
+  0%,
+  3%,
+  44%,
+  53%,
+  94%,
+  100% {
+    transform: rotate(0deg);
+  }
+  8%,
+  20%,
+  32%,
+  58%,
+  70%,
+  82% {
+    transform: rotate(-22deg);
+  }
+  14%,
+  26%,
+  38%,
+  64%,
+  76%,
+  88% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes walker-arm-a {
+  0%,
+  3%,
+  44%,
+  53%,
+  94%,
+  100% {
+    transform: rotate(0deg);
+  }
+  8%,
+  20%,
+  32%,
+  58%,
+  70%,
+  82% {
+    transform: rotate(-16deg);
+  }
+  14%,
+  26%,
+  38%,
+  64%,
+  76%,
+  88% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes walker-arm-b {
+  0%,
+  3%,
+  44%,
+  53%,
+  94%,
+  100% {
+    transform: rotate(0deg);
+  }
+  8%,
+  20%,
+  32%,
+  58%,
+  70%,
+  82% {
+    transform: rotate(16deg);
+  }
+  14%,
+  26%,
+  38%,
+  64%,
+  76%,
+  88% {
+    transform: rotate(-16deg);
+  }
+}
+
+.walker-track {
+  animation: walker-patrol 8s ease-in-out infinite;
+}
+
+.walker-flip {
+  transform-origin: 0px 0px;
+  animation: walker-turn 8s ease-in-out infinite;
+}
+
+.walker-bob {
+  animation: walker-stride-bob 8s ease-in-out infinite;
+}
+
+.walker-leg-a {
+  transform-origin: 0px 0px;
+  animation: walker-leg-a 8s ease-in-out infinite;
+}
+
+.walker-leg-b {
+  transform-origin: 0px 0px;
+  animation: walker-leg-b 8s ease-in-out infinite;
+}
+
+.walker-arm-a {
+  transform-origin: 0px 0px;
+  animation: walker-arm-a 8s ease-in-out infinite;
+}
+
+.walker-arm-b {
+  transform-origin: 0px 0px;
+  animation: walker-arm-b 8s ease-in-out infinite;
+}
+
+@keyframes advisor-nod {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+  75% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes advisor-talk-hand {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(10deg);
+  }
+  60% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes advisor-point-arm {
+  0%,
+  44% {
+    transform: rotate(-6deg);
+  }
+  50%,
+  94% {
+    transform: rotate(6deg);
+  }
+  100% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes bubble-going-right {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  47%,
+  97% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes bubble-coming-left {
+  0%,
+  47% {
+    opacity: 0.15;
+  }
+  49%,
+  95% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.advisor-head {
+  transform-origin: 99px 36.5px;
+  animation: advisor-nod 2.4s ease-in-out infinite;
+}
+
+.advisor-talk {
+  transform-origin: 0px 0px;
+  animation: advisor-talk-hand 1.8s ease-in-out infinite;
+}
+
+.advisor-point {
+  transform-origin: 0px 0px;
+  animation: advisor-point-arm 8s ease-in-out infinite;
+}
+
+.bubble-right {
+  animation: bubble-going-right 8s ease-in-out infinite;
+}
+
+.bubble-left {
+  animation: bubble-coming-left 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow,
+  .rise-in,
+  .worker-body,
+  .worker-arm,
+  .tap-sparks,
+  .walker-track,
+  .walker-flip,
+  .walker-bob,
+  .walker-leg-a,
+  .walker-leg-b,
+  .walker-arm-a,
+  .walker-arm-b,
+  .advisor-head,
+  .advisor-talk,
+  .advisor-point,
+  .bubble-right,
+  .bubble-left {
+    animation: none;
+  }
+}
