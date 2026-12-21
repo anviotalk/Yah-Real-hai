@@ -147,25 +147,38 @@ export function InquirySection({ prefilledSubject, onClearPrefill }: InquirySect
 
               <div className="mt-8 space-y-4 border-t border-black/[0.06] pt-6 text-sm">
                 <div>
-                  <span className="text-xs text-[#6e6e73]">New Commissions</span>
+                  <span className="text-xs text-[#6e6e73]">Email</span>
                   <p className="mt-0.5 font-medium text-[#1d1d1f]">
-                    studio@globalarchitects.design
+                    <a
+                      href="mailto:info@globalarchitests.in"
+                      className="transition-colors hover:text-[#c81e1e]"
+                    >
+                      info@globalarchitests.in
+                    </a>
                   </p>
                 </div>
                 <div>
-                  <span className="text-xs text-[#6e6e73]">Press &amp; Exhibitions</span>
-                  <p className="mt-0.5 font-medium text-[#1d1d1f]">
-                    press@globalarchitects.design
+                  <span className="text-xs text-[#6e6e73]">Phone</span>
+                  <p className="mt-0.5 font-mono font-medium text-[#1d1d1f] tabular-nums">
+                    <a
+                      href="tel:+919911882151"
+                      className="transition-colors hover:text-[#c81e1e]"
+                    >
+                      +91 99118 82151
+                    </a>
                   </p>
                 </div>
               </div>
 
-              <div className="mt-8 grid grid-cols-2 gap-5 border-t border-black/[0.06] pt-6">
+              <div className="mt-8 grid grid-cols-1 gap-5 border-t border-black/[0.06] pt-6 sm:grid-cols-2">
                 {STUDIO_OFFICES.map((office) => (
-                  <div key={office.city}>
-                    <p className="text-sm font-semibold text-[#1d1d1f]">{office.city}</p>
+                  <div key={office.label}>
+                    <p className="text-[11px] font-medium uppercase tracking-wide text-[#c81e1e]">
+                      {office.label}
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-[#1d1d1f]">{office.city}</p>
                     <p className="mt-0.5 text-xs text-[#6e6e73]">{office.address}</p>
-                    <p className="mt-0.5 font-mono text-xs text-[#86868b] tabular-nums">
+                    <p className="mt-1 font-mono text-xs text-[#86868b] tabular-nums">
                       {office.phone}
                     </p>
                   </div>

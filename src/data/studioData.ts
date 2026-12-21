@@ -32,6 +32,7 @@ export interface StudioService {
 }
 
 export interface StudioOffice {
+  label: string;
   city: string;
   country: string;
   address: string;
@@ -293,31 +294,19 @@ export const ENDORSEMENTS: Endorsement[] = [
 
 export const STUDIO_OFFICES: StudioOffice[] = [
   {
-    city: 'London',
-    country: 'United Kingdom',
-    address: '14 Clerkenwell Green, EC1R 0DP',
-    phone: '+44 20 7946 0184',
-    timezone: 'GMT / BST',
-  },
-  {
-    city: 'Zurich',
-    country: 'Switzerland',
-    address: 'Limmatquai 92, 8001 Zürich',
-    phone: '+41 44 580 2219',
-    timezone: 'CET',
-  },
-  {
-    city: 'Mumbai',
+    label: 'Main Office',
+    city: 'Delhi',
     country: 'India',
-    address: 'Kala Ghoda, Fort, Mumbai 400001',
-    phone: '+91 22 4890 3140',
+    address: 'Delhi, India',
+    phone: '+91 99118 82151',
     timezone: 'IST',
   },
   {
-    city: 'Singapore',
-    country: 'Singapore',
-    address: '72 Tras Street, Tanjong Pagar 079011',
-    phone: '+65 6812 4409',
-    timezone: 'SGT',
+    label: 'Branch Office',
+    city: 'Patna',
+    country: 'India',
+    address: 'Vijay Nagar, Patna, Bihar, India',
+    phone: '+91 99118 82151',
+    timezone: 'IST',
   },
 ];

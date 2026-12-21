@@ -5,7 +5,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BrandMark } from './components/BrandMark';
-import { HeroScrollVideo } from './components/HeroScrollVideo';
+import { HeroBanner } from './components/HeroBanner';
 import { InquirySection } from './components/InquirySection';
 import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
@@ -104,11 +104,12 @@ export default function App() {
       <Navbar onNavigate={scrollToSection} />
 
       <main>
-        {/* 1. Full-Screen Scroll-Driven Architectural Hero Banner */}
-        <HeroScrollVideo
-          posterSrc={heroProject.imageUrl}
+        {/* 1. Full-Screen Apple-Minimal Architectural Hero Banner */}
+        <HeroBanner
+          project={heroProject}
           onExploreWorks={() => scrollToSection('projects')}
           onStartCommission={() => scrollToSection('contact')}
+          onOpenFeatured={(proj) => handleSelectProject(proj, null)}
         />
 
         {/* Studio Metrics Band */}
