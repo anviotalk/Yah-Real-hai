@@ -58,8 +58,368 @@ body {
   animation: modal-rise 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes ambient-breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+@keyframes content-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ambient-glow {
+  animation: ambient-breathe 9s ease-in-out infinite;
+}
+
+.content-rise {
+  animation: content-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Construction workers continuous motion */
+@keyframes sweep-arm {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes head-nod {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes leaf-drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, -18px) rotate(32deg);
+  }
+}
+
+@keyframes jackhammer-vibe {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes jack-body-vibe {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(1.2px);
+  }
+}
+
+@keyframes dust-puff {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes beacon-blink {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes shovel-rock {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(-4deg);
+  }
+  70% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes shovel-scoop {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(-7deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes dirt-pop {
+  0%,
+  35% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-6px, -12px);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate(-12px, 2px);
+  }
+}
+
+.worker-sweep-arm,
+.worker-head-nod,
+.leaf-float-1,
+.leaf-float-2,
+.leaf-float-3,
+.leaf-float-4,
+.leaf-float-5,
+.worker-jackhammer,
+.worker-jack-body,
+.dust-puff-left,
+.dust-puff-right,
+.beacon-pulse,
+.beacon-pulse-alt,
+.worker-shovel-torso,
+.worker-shovel-arm,
+.dirt-flick-1,
+.dirt-flick-2 {
+  transform-box: view-box;
+}
+
+.worker-sweep-arm {
+  transform-origin: 112px 104px;
+  animation: sweep-arm 1.8s ease-in-out infinite;
+}
+
+.worker-head-nod {
+  transform-origin: 119px 88px;
+  animation: head-nod 1.8s ease-in-out infinite;
+}
+
+.leaf-float-1 {
+  transform-origin: 141px 112px;
+  animation: leaf-drift 2.1s ease-out infinite;
+}
+
+.leaf-float-2 {
+  transform-origin: 153px 125px;
+  animation: leaf-drift 2.4s ease-out 0.45s infinite;
+}
+
+.leaf-float-3 {
+  transform-origin: 147px 140px;
+  animation: leaf-drift 1.9s ease-out 0.9s infinite;
+}
+
+.leaf-float-4 {
+  transform-origin: 161px 110px;
+  animation: leaf-drift 2.6s ease-out 0.25s infinite;
+}
+
+.leaf-float-5 {
+  transform-origin: 169px 135px;
+  animation: leaf-drift 2.2s ease-out 1.15s infinite;
+}
+
+.worker-jackhammer {
+  animation: jackhammer-vibe 0.14s ease-in-out infinite;
+}
+
+.worker-jack-body {
+  animation: jack-body-vibe 0.14s ease-in-out infinite;
+}
+
+.dust-puff-left {
+  transform-origin: 294px 176px;
+  animation: dust-puff 0.42s ease-in-out infinite;
+}
+
+.dust-puff-right {
+  transform-origin: 322px 176px;
+  animation: dust-puff 0.42s ease-in-out 0.21s infinite;
+}
+
+.beacon-pulse {
+  transform-origin: 384px 105px;
+  animation: beacon-blink 1.1s ease-in-out infinite;
+}
+
+.beacon-pulse-alt {
+  transform-origin: 429px 105px;
+  animation: beacon-blink 1.1s ease-in-out 0.55s infinite;
+}
+
+.worker-shovel-torso {
+  transform-origin: 511px 125px;
+  animation: shovel-rock 2.2s ease-in-out infinite;
+}
+
+.worker-shovel-arm {
+  transform-origin: 543px 113px;
+  animation: shovel-scoop 2.2s ease-in-out infinite;
+}
+
+.dirt-flick-1 {
+  animation: dirt-pop 2.2s ease-out infinite;
+}
+
+.dirt-flick-2 {
+  animation: dirt-pop 2.2s ease-out 0.18s infinite;
+}
+
+/* Creative architectural drafting & crane accents */
+@keyframes crane-pendulum {
+  0%,
+  100% {
+    transform: rotate(-3.2deg);
+  }
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes bp-stroke-draw {
+  0% {
+    stroke-dashoffset: 600;
+  }
+  45%,
+  85% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -600;
+  }
+}
+
+@keyframes hairline-draft {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.crane-sway {
+  transform-box: view-box;
+  transform-origin: 472px 34px;
+  animation: crane-pendulum 4.6s ease-in-out infinite;
+}
+
+.bp-draw-slow {
+  animation: bp-stroke-draw 12s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.hairline-draft-runner {
+  animation: hairline-draft 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Subtle drafting grid backgrounds */
+.draft-grid-day {
+  background-image:
+    linear-gradient(to right, rgba(29, 29, 31, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 29, 31, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.draft-grid-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(148, 197, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 197, 255, 0.11) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Boosted crew speed when user taps the scene */
+.workers-boosted .worker-sweep-arm,
+.workers-boosted .worker-head-nod {
+  animation-duration: 0.9s;
+}
+
+.workers-boosted .worker-shovel-torso,
+.workers-boosted .worker-shovel-arm,
+.workers-boosted .dirt-flick-1,
+.workers-boosted .dirt-flick-2 {
+  animation-duration: 1.05s;
+}
+
+.workers-boosted .beacon-pulse,
+.workers-boosted .beacon-pulse-alt {
+  animation-duration: 0.55s;
+}
+
+.workers-boosted .crane-sway {
+  animation-duration: 2.2s;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .modal-rise {
+  .modal-rise,
+  .ambient-glow,
+  .content-rise,
+  .worker-sweep-arm,
+  .worker-head-nod,
+  .leaf-float-1,
+  .leaf-float-2,
+  .leaf-float-3,
+  .leaf-float-4,
+  .leaf-float-5,
+  .worker-jackhammer,
+  .worker-jack-body,
+  .dust-puff-left,
+  .dust-puff-right,
+  .beacon-pulse,
+  .beacon-pulse-alt,
+  .worker-shovel-torso,
+  .worker-shovel-arm,
+  .dirt-flick-1,
+  .dirt-flick-2,
+  .crane-sway,
+  .bp-draw-slow,
+  .hairline-draft-runner {
     animation: none;
   }
 }

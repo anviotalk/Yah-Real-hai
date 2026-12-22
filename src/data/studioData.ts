@@ -298,15 +298,15 @@ export const STUDIO_OFFICES: StudioOffice[] = [
     city: 'Delhi',
     country: 'India',
     address: 'Delhi, India',
-    phone: '+91 99118 82151 · +91 99739 82151',
+    phone: '+91 99118 82151',
     timezone: 'IST',
   },
   {
-    label: 'Branch Office',
+    label: 'Office',
     city: 'Patna',
     country: 'India',
     address: 'Vijay Nagar, Patna, Bihar, India',
-    phone: '+91 99118 82151 · +91 99739 82151',
+    phone: '+91 99118 82151',
     timezone: 'IST',
   },
 ];

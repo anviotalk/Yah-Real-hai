@@ -159,20 +159,14 @@ export function InquirySection({ prefilledSubject, onClearPrefill }: InquirySect
                 </div>
                 <div>
                   <span className="text-xs text-[#6e6e73]">Phone</span>
-                  <div className="mt-0.5 flex flex-col gap-0.5 font-mono font-medium text-[#1d1d1f] tabular-nums">
+                  <p className="mt-0.5 font-mono font-medium text-[#1d1d1f] tabular-nums">
                     <a
                       href="tel:+919911882151"
-                      className="w-fit transition-colors hover:text-[#c81e1e]"
+                      className="transition-colors hover:text-[#c81e1e]"
                     >
                       +91 99118 82151
                     </a>
-                    <a
-                      href="tel:+919973982151"
-                      className="w-fit transition-colors hover:text-[#c81e1e]"
-                    >
-                      +91 99739 82151
-                    </a>
-                  </div>
+                  </p>
                 </div>
               </div>
 
